@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnerAxis Consultoría - Eficiencia Energética</title>
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #00a896;
+            --dark: #1d2d44;
+            --light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: var(--dark);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 168, 150, 0.8)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 25px auto;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .btn-main:hover {
+            background-color: #008072;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        h2.section-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        h2.section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+            margin: 8px auto 0 auto;
+        }
+
+        .about-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Estilos para Misión y Visión */
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+
+        .mv-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+            text-align: center;
+        }
+
+        .mv-card h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .mv-card p {
+            color: #444;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .services-intro {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 2rem auto;
+            color: #444;
+            font-size: 1.05rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        .card p.service-desc {
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .service-list {
+            list-style: none;
+            padding-left: 0;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .service-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--dark);
+        }
+
+        .service-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .team-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .team-card h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .team-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin: 3px;
+        }
+
+        .btn-contact:hover {
+            background-color: var(--secondary);
+        }
+
+        .contact-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .contact-box p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-email {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EnerAxis Consultoría</h1>
+        <p>Optimización energética y sustentabilidad para el sector hotelero</p>
+    </header>
+
+    <nav>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Diagnósticos Energéticos Remotos para Hoteles</h2>
+        <p>Reducimos tus costos operativos y optimizamos el consumo eléctrico de tu hotel con análisis técnicos personalizados en Mazatlán y zonas costeras.</p>
+        <a href="#contacto" class="btn-main">Solicitar Cotización</a>
+    </section>
+
+    <div class="container">
+
+        <!-- SECCIÓN SOBRE NOSOTROS Y MISIÓN/VISIÓN -->
+        <section id="nosotros">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <p class="about-intro">
+                En <strong>EnerAxis Consultoría</strong> ayudamos a hoteles y Pymes en entornos costeros a transformar su consumo eléctrico en una ventaja competitiva, reduciendo costos de operación sin poner en riesgo el confort del huésped ni interrumpir la operación cotidiana.
+            </p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Especialización Costera</h3>
+                    <p>Entendemos los retos de Mazatlán y zonas de playa: alto uso de aire acondicionado (HVAC), corrosión por salitre y variaciones de demanda según la temporada de ocupación hotelera.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Diagnóstico Remoto (Nivel I)</h3>
+                    <p>Implementamos metodologías de auditoría a distancia rápidas y precisas. Evaluamos tus hábitos de consumo sin necesidad de visitas invasivas o cobros innecesarios en etapas iniciales.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Imparcialidad Técnica</h3>
+                    <p>No vendemos equipos ni representamos marcas. Nuestro único objetivo es darte recomendaciones objetivas con un retorno de inversión (ROI) claro y medible.</p>
+                </div>
+            </div>
+
+            <!-- BLOQUE DE MISIÓN Y VISIÓN -->
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <h3>🎯 Misión</h3>
+                    <p>Proporcionar a las Pymes y al sector hotelero en zonas costeras soluciones de consultoría energética técnica e imparcial, optimizando el uso del recurso eléctrico y reduciendo sus costos operativos a través de diagnósticos accesibles, eficientes y alineados a la sustentabilidad del entorno.</p>
+                </div>
+                <div class="mv-card">
+                    <h3>👁️ Visión</h3>
+                    <p>Ser la consultoría referente en el noroeste de México para el diagnóstico y optimización energética remota en el sector hospitalario, impulsando la transición hacia un modelo operativo eficiente, rentable y respetuoso con el medio ambiente en destinos turísticos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN NUESTROS SERVICIOS ENRIQUECIDA -->
+        <section id="servicios">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="services-intro">
+                Ofrecemos soluciones integrales orientadas a detectar desperdicios de energía, eliminar cargos innecesarios en tu facturación y reducir la carga térmica de tu inmueble.
+            </p>
+            <div class="services-grid">
+                <div class="card">
+                    <div>
+                        <h3>Diagnóstico de Eficiencia Energética</h3>
+                        <p class="service-desc">Evaluación integral y remota para auditar el desempeño eléctrico general de la propiedad y estructurar un plan de ahorro gradual.</p>
+                    </div>
+                    <ul class="service-list">
+                        <li>Construcción de la Línea Base de consumo eléctrico.</li>
+                        <li>Identificación de puntos críticos y fugas de energía.</li>
+                        <li>Reporte técnico con medidas de ahorro de baja o nula inversión.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Análisis de Tarifas CFE</h3>
+                        <p class="service-desc">Auditoría especializada en recibos comerciales e industriales (GDMTO y GDMTH) para asegurar la tarifa justa y evitar cobros indebidos.</p>
+                    </div>
+                    <ul class="service-list">
+                        <li>Detección y corrección de penalizaciones por Factor de Potencia.</li>
+                        <li>Gestión y control de picos de Demanda Máxima.</li>
+                        <li>Evaluación de la tarifa idónea según la estacionalidad del hotel.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Arquitectura Bioclimática</h3>
+                        <p class="service-desc">Estrategias de acondicionamiento pasivo diseñadas para mitigar la radiación solar y disminuir la carga térmica en interiores.</p>
+                    </div>
+                    <ul class="service-list">
+                        <li>Análisis de envolvente térmica (techos, muros y cristales).</li>
+                        <li>Estrategias de sombreado y control de ganancia solar.</li>
+                        <li>Aprovechamiento de ventilación natural en zonas comunes.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN EQUIPO -->
+        <section id="equipo">
+            <h2 class="section-title">Agendar Llamada / Contacto Directo</h2>
+            <div class="team-grid">
+                
+                <div class="team-card">
+                    <h3>ING. Regina Medina</h3>
+                    <p>Consultora de Proyectos</p>
+                    <a href="tel:+5216692675592" class="btn-contact">📞 Llamar</a>
+                    <a href="https://wa.me/5216692675592" target="_blank" class="btn-contact">💬 WhatsApp</a>
+                </div>
+
+                <div class="team-card">
+                    <h3>ING. Kevin Contreras</h3>
+                    <p>Consultor de Proyectos</p>
+                    <a href="tel:+5216692904368" class="btn-contact">📞 Llamar</a>
+                    <a href="https://wa.me/5216692904368" target="_blank" class="btn-contact">💬 WhatsApp</a>
+                </div>
+
+                <div class="team-card">
+                    <h3>ING. Hernán Duarte</h3>
+                    <p>Consultor de Proyectos</p>
+                    <a href="tel:+5216971097632" class="btn-contact">📞 Llamar</a>
+                    <a href="https://wa.me/5216971097632" target="_blank" class="btn-contact">💬 WhatsApp</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto">
+            <h2 class="section-title">Solicitar Cotización por Correo</h2>
+            <div class="contact-box">
+                <p>Envíanos los datos de tu hotel o consulta para responderte a la brevedad con una propuesta formal.</p>
+                <a href="mailto:ENERAXIS@GMAIL.COM?subject=Solicitud%20de%20Cotización%20-%20EnerAxis" class="btn-email">Enviar Correo a ENERAXIS@GMAIL.COM</a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; EnerAxis Consultoría - Mazatlán, Sinaloa. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
